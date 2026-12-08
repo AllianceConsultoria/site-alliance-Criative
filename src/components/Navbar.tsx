@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Youtube } from 'lucide-react'
 
 const navLinks = [
   { label: 'Início', href: '#inicio', active: true },
   { label: 'Serviços', href: '#servicos', active: false },
   { label: 'Portfólio', href: '#portfolio', active: false },
-  { label: 'Planos', href: '#planos', active: false },
+  { label: 'Produtos', href: '#planos', active: false },
   { label: 'Contato', href: '#contato', active: false },
 ]
 
@@ -38,12 +38,23 @@ export default function Navbar() {
         </div>
 
         {/* CTA desktop */}
-        <a
-          href="#contato"
-          className="liquid-glass hidden rounded-full px-6 py-2.5 text-sm text-foreground transition-transform hover:scale-[1.03] md:block"
-        >
-          Iniciar Projeto
-        </a>
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href="https://www.youtube.com/@AllianceEstudio"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube da Alliance"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <Youtube size={18} />
+          </a>
+          <a
+            href="#contato"
+            className="liquid-glass rounded-full px-6 py-2.5 text-sm text-foreground transition-transform hover:scale-[1.03]"
+          >
+            Iniciar Projeto
+          </a>
+        </div>
 
         {/* Botão mobile */}
         <button
@@ -69,6 +80,15 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="https://www.youtube.com/@AllianceEstudio"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Youtube size={16} /> YouTube
+            </a>
             <a
               href="#contato"
               onClick={() => setOpen(false)}

@@ -67,14 +67,14 @@ export default function Pricing() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <label className="text-xs uppercase tracking-widest text-muted-foreground">
-              Pacotes & Investimento
+              Produtos & Pacotes
             </label>
             <h2 className="mt-4 font-display text-4xl font-normal leading-[0.95] tracking-tight sm:text-6xl">
-              Soluções <em className="text-muted-foreground not-italic">completas.</em>
+              Escolha o produto certo <em className="text-muted-foreground not-italic">para vender mais.</em>
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Cada pacote entrega a sua presença digital, os seus vídeos e os seus criativos
-              organizados de uma vez. Sem letras miúdas: o que você vê é o que você recebe.
+              Cada pacote entrega sua presença digital, seus vídeos e seus criativos organizados de
+              uma vez. Você aprova antes de publicar. Sem letras miúdas.
             </p>
           </div>
           <a
@@ -163,10 +163,11 @@ export default function Pricing() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-xs text-muted-foreground/80">
-          Valores apresentados como ponto de partida e podem variar conforme a complexidade do projeto.
-          Escopo personalizado é definido depois do diagnóstico. Receba o seu para saber qual pacote faz sentido.
-        </p>
+        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 text-center">
+          <p className="text-xs leading-relaxed text-muted-foreground/90">
+            <span className="text-foreground/90">Sem risco no começo:</span> diagnóstico gratuito de 15 min, proposta clara e ajustes até você aprovar antes da publicação. Valores podem variar conforme a complexidade; o escopo personalizado é definido depois do diagnóstico.
+          </p>
+        </div>
       </div>
     </section>
   )

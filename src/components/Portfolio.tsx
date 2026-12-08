@@ -59,12 +59,14 @@ export default function Portfolio() {
     <section id="portfolio" className="px-6 py-24 md:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-display text-4xl font-normal leading-[0.95] tracking-tight sm:text-6xl">
-            Projetos <em className="text-muted-foreground not-italic">reais.</em>
-          </h2>
+          <div>
+            <label className="text-xs uppercase tracking-widest text-muted-foreground">Portfólio</label>
+            <h2 className="mt-4 font-display text-4xl font-normal leading-[0.95] tracking-tight sm:text-6xl">
+              Projetos reais. <em className="text-muted-foreground not-italic">Feitos para vender.</em>
+            </h2>
+          </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground md:text-right">
-            Sites entregues para clientes de diversos segmentos — institucionais, portais e
-            landing pages.
+            Sites e páginas entregues para segmentos diferentes. Veja o padrão visual e imagine o seu negócio no próximo card.
           </p>
         </div>
 

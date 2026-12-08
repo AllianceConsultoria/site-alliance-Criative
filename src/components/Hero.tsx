@@ -41,12 +41,18 @@ export default function Hero() {
             href="#planos"
             className="cursor-pointer rounded-full px-8 py-5 text-base text-muted-foreground transition-colors hover:text-foreground"
           >
-            Ver os 3 pacotes →
+            Ver produtos →
           </a>
         </div>
         <p className="animate-fade-rise-delay-2 mt-6 text-xs uppercase tracking-widest text-muted-foreground/70">
-          Diagnóstico gratuito de 15 min · Sem compromisso
+          Diagnóstico gratuito de 15 min · Sem compromisso · Projetos a partir de R$ 1.200
         </p>
+
+        <div className="animate-fade-rise-delay-2 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80">
+          <span className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-foreground/60" />Atendimento direto no WhatsApp</span>
+          <span className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-foreground/60" />Ajustes até você aprovar</span>
+          <span className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-foreground/60" />Entrega publicada e pronta pra vender</span>
+        </div>
       </div>
     </section>
   )
