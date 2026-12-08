@@ -3,6 +3,10 @@ import { Plus, Minus } from 'lucide-react'
 
 const faqs = [
   {
+    question: 'Como funciona o orçamento?',
+    answer: 'Você chama no WhatsApp ou preenche o formulário com o que precisa (criativos, vídeos, landing page ou pacote completo). A partir disso, eu entendo seu objetivo e te respondo com a proposta ideal.',
+  },
+  {
     question: 'Qual é o prazo de entrega?',
     answer: 'A landing page do pacote START sai em até 5 dias úteis. Com criativos e vídeos, o prazo é de até 10 dias úteis após a aprovação do briefing e dos roteiros. Escopos maiores têm prazo definido junto com você.',
   },

@@ -3,9 +3,9 @@ import { Menu, X, Youtube } from 'lucide-react'
 
 const navLinks = [
   { label: 'Início', href: '#inicio', active: true },
-  { label: 'Serviços', href: '#servicos', active: false },
-  { label: 'Portfólio', href: '#portfolio', active: false },
-  { label: 'Produtos', href: '#planos', active: false },
+  { label: 'Produtos', href: '#produtos', active: false },
+  { label: 'Demos', href: '#demos', active: false },
+  { label: 'Pacotes', href: '#planos', active: false },
   { label: 'Contato', href: '#contato', active: false },
 ]
 

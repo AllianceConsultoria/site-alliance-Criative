@@ -1,9 +1,9 @@
 const items = [
-  'Landing pages que vendem',
-  'Vídeos e criativos profissionais',
-  'Portfólio real publicado',
-  'Diagnóstico gratuito',
-  'Atendimento direto no WhatsApp',
+  'Criativos para Meta Ads',
+  'Vídeos para YouTube',
+  'Criativos para TikTok',
+  'Landing pages que convertem',
+  'Orçamento pelo WhatsApp',
 ]
 
 export default function TrustBar() {

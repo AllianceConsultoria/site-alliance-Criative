@@ -21,31 +21,33 @@ export default function Hero() {
         </span>
 
         <h1 className="animate-fade-rise max-w-7xl font-display text-5xl font-normal leading-[0.95] tracking-[-2.46px] sm:text-7xl md:text-8xl text-balance">
-          Sites e vídeos que{" "}
-          <em className="text-muted-foreground not-italic">trazem cliente</em> <br />
-          pro seu WhatsApp.
+          Criativos e vídeos que{" "}
+          <em className="text-muted-foreground not-italic">fazem seu anúncio</em> <br />
+          vender mais.
         </h1>
 
         <p className="animate-fade-rise-delay mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg text-balance">
-          Landing page rápida, otimizada pro Google, com vídeos e criativos prontos pra anúncio. Você recebe tudo publicado, sem precisar contratar equipe própria.
+          Para gestores de tráfego, diretores de marketing e donos de e-commerce: produzimos vídeos e criativos para Meta Ads, YouTube e TikTok, com landing pages prontas para converter no WhatsApp.
         </p>
 
         <div className="animate-fade-rise-delay-2 mt-12 flex flex-col items-center gap-4 sm:flex-row">
           <a
-            href="#contato"
+            href="https://wa.me/5511989187304?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20criativos%2Fv%C3%ADdeos%20para%20meus%20an%C3%BAncios."
+            target="_blank"
+            rel="noopener noreferrer"
             className="liquid-glass cursor-pointer rounded-full border border-white/10 px-14 py-5 text-base text-foreground transition-all duration-300 hover:scale-[1.03] hover:border-white/25"
           >
-            Quero meu orçamento
+            Pedir orçamento no WhatsApp
           </a>
           <a
-            href="#planos"
+            href="#produtos"
             className="cursor-pointer rounded-full px-8 py-5 text-base text-muted-foreground transition-colors hover:text-foreground"
           >
             Ver produtos →
           </a>
         </div>
         <p className="animate-fade-rise-delay-2 mt-6 text-xs uppercase tracking-widest text-muted-foreground/70">
-          Diagnóstico gratuito de 15 min · Sem compromisso · Projetos a partir de R$ 1.200
+          Diagnóstico gratuito · Sem compromisso · Fechamento pelo WhatsApp
         </p>
 
         <div className="animate-fade-rise-delay-2 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80">

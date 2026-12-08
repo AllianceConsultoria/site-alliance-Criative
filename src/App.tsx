@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import TrustBar from '@/components/TrustBar'
 import Services from '@/components/Services'
+import VideoShowcase from '@/components/VideoShowcase'
 import Process from '@/components/Process'
 import Portfolio from '@/components/Portfolio'
 import Pricing from '@/components/Pricing'
@@ -18,8 +19,9 @@ export default function App() {
         <Hero />
         <TrustBar />
         <Services />
-        <Process />
+        <VideoShowcase />
         <Portfolio />
+        <Process />
         <Pricing />
         <FAQ />
         <Contact />
