@@ -4,6 +4,7 @@ import {
   Compass, FileText, Film, Award, TrendingUp, Eye, Zap,
   MessageCircle, Shield, BarChart3, Check, X, ChevronDown,
   Search, Layers, Image as ImageIcon, Youtube, Mail, Repeat,
+  MonitorSmartphone, Scissors, Palette, Clapperboard, FileSearch,
 } from 'lucide-react'
 import { useInView } from '@/hooks/useInView'
 
@@ -75,9 +76,11 @@ function VideoBackground() {
 /* ─── Header ─── */
 function Header() {
   const links = [
-    { href: '#demonstracao', label: 'Demonstração' },
+    { href: '#criativos', label: 'Criativos' },
+    { href: '#servicos', label: 'Serviços' },
     { href: '#o-que-voce-recebe', label: 'O que você recebe' },
     { href: '#processo', label: 'Processo' },
+    { href: '#blog', label: 'Blog' },
     { href: '#faq', label: 'FAQ' },
   ]
   return (
@@ -122,17 +125,18 @@ function Header() {
 function Hero() {
   return (
     <section id="inicio" aria-labelledby="titulo-hero" className="relative flex min-h-[100svh] flex-col items-center justify-center px-5 pb-32 pt-36 text-center sm:px-6 sm:pb-24">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#002942]/40 via-transparent to-transparent" aria-hidden="true" />
       <div className="relative z-10 mx-auto w-full max-w-5xl">
-        <span className="animate-fade-up liquid-glass mb-8 inline-block rounded-full px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/85">
-          Criativos para Meta Ads • TikTok • YouTube
+        <span className="hero-instant liquid-glass mb-8 inline-block rounded-full px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+          Criativos para Meta Ads • TikTok • YouTube + Landing Pages
         </span>
-        <h1 id="titulo-hero" className="animate-fade-up-1 font-display text-[2.65rem] font-normal leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-          Seu anúncio não precisa de mais verba. <em className="text-muted-foreground">Precisa de um criativo que pare o dedo.</em>
+        <h1 id="titulo-hero" className="hero-instant-1 font-display text-[2.65rem] font-normal leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Seu anúncio não precisa de mais verba. <em className="text-white/85">Precisa de um criativo que pare o dedo.</em>
         </h1>
-        <p className="animate-fade-up-2 mx-auto mt-7 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-xl">
+        <p className="hero-instant-2 mx-auto mt-7 max-w-3xl text-base font-medium leading-relaxed text-white/85 sm:text-xl">
           Produzimos vídeos de alta conversão com gancho nos primeiros 3 segundos, roteiro que vende e leitura de ROAS, CPA e CTR para você saber o que testar depois — sem achismo.
         </p>
-        <div className="animate-fade-up-3 mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="hero-instant-3 mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -143,14 +147,14 @@ function Hero() {
             <MessageCircle size={22} aria-hidden="true" /> Quero meu diagnóstico grátis
           </a>
           <a
-            href="#demonstracao"
+            href="#criativos"
             aria-label="Ver a demonstração do trabalho"
-            className="liquid-glass flex w-full items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold text-foreground transition-all duration-300 hover:border-white/30 hover:scale-[1.03] sm:w-auto sm:px-10 sm:py-5"
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-[#002942]/85 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-black/30 backdrop-blur-md transition-all duration-300 hover:border-white/70 hover:bg-[#002942] hover:scale-[1.03] sm:w-auto sm:px-10 sm:py-5"
           >
             <Play size={19} aria-hidden="true" /> Ver a demonstração do trabalho
           </a>
         </div>
-        <p className="animate-fade-up-4 mt-7 text-sm text-muted-foreground">
+        <p className="hero-instant-4 mt-7 text-sm font-medium text-white/80">
           Para gestores de tráfego, diretores de marketing e donos de e-commerce.
         </p>
       </div>
@@ -189,7 +193,7 @@ function Pain() {
       <Reveal className="mx-auto mt-12 max-w-3xl text-center">
         <p className="font-display text-2xl text-foreground sm:text-3xl">É exatamente isso que a Alliance resolve.</p>
         <p className="mt-3 text-sm text-muted-foreground">
-          <a href="#demonstracao" className="font-semibold text-foreground underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+          <a href="#criativos" className="font-semibold text-foreground underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
             Veja abaixo o formato de criativo e de leitura que você recebe
           </a>
         </p>
@@ -261,7 +265,7 @@ function DemoVisual({ type }: { type: DemoCase['visual'] }) {
   if (type === 'vertical') {
     return (
       <div className="relative mt-6 h-52 overflow-hidden rounded-2xl border border-white/10 bg-[#002942]" aria-hidden="true">
-        <img src="/images/bg-pattern.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-55" />
+        <img src="/images/bg-pattern.jpg" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-55" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#002942] via-[#002942]/35 to-transparent" />
         <div className="absolute left-1/2 top-1/2 flex h-36 w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-[1.25rem] border border-white/25 bg-[#002942]/85 px-2 text-center backdrop-blur-sm">
           <Play size={22} className="text-white" />
@@ -277,7 +281,7 @@ function DemoVisual({ type }: { type: DemoCase['visual'] }) {
 
   return (
     <div className="relative mt-6 h-52 overflow-hidden rounded-2xl border border-white/10 bg-[#002942]" aria-hidden="true">
-      <img src="/images/bg-pattern.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-55" />
+      <img src="/images/bg-pattern.jpg" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-55" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#002942] via-[#002942]/35 to-transparent" />
       <div className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#002942]/85 backdrop-blur-sm">
         <Play size={26} className="ml-1 text-white" />
@@ -292,7 +296,7 @@ function DemoVisual({ type }: { type: DemoCase['visual'] }) {
 function Demonstration() {
   const scriptSteps = ['Gancho', 'Dor', 'Prova', 'Oferta', 'CTA']
   return (
-    <section id="demonstracao" className="section-darker px-5 py-24 sm:px-6 md:py-32" aria-labelledby="titulo-demonstracao">
+    <section id="criativos" className="section-darker scroll-mt-20 px-5 py-24 sm:px-6 md:py-32" aria-labelledby="titulo-demonstracao">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Portfólio de demonstração</p>
@@ -390,6 +394,273 @@ function Demonstration() {
   )
 }
 
+/* ─── Demonstração de cada serviço ─── */
+type ServiceDemo = {
+  id: string
+  icon: typeof FileText
+  title: string
+  receives: string[]
+  audience: string
+  text: string
+  cta: string
+  waMessage: string
+  visual: 'roteiro' | 'landing' | 'edicao' | 'design' | 'audiovisual' | 'diagnostico'
+}
+
+const serviceDemos: ServiceDemo[] = [
+  {
+    id: 'roteiro',
+    icon: FileText,
+    title: 'Roteiro e narração profissional para vídeo de vendas',
+    receives: ['Roteiro estruturado por segundos (0–3s gancho, dor, prova, oferta e CTA)', 'Lógica trecho a trecho: por que cada parte fica na tela', 'Texto de narração pronto para voz, legenda ou apresentação direta'],
+    audience: 'Para quem já tem o produto, mas o vídeo atual não sustenta a atenção nem a oferta.',
+    text: 'Um bom roteiro para vídeo de vendas não começa pelo produto. Começa pelo gancho dos primeiros 3 segundos, que precisa parar o dedo de quem entra no Meta Ads, no TikTok ou no YouTube sem saber que vocês existem. Depois entra a dor, dita com as palavras que o cliente já usa, seguida da prova — demonstração, bastidor, tela ou detalhe visível — e só então a oferta com CTA claro. A narração profissional reforça esse ritmo: frase curta, pausa certa e leitura que conduz ao clique. O cliente também recebe a intenção de cada trecho, para aprovar antes da produção e não descobrir o sentido só depois do vídeo pronto, o que evita retrabalho de gravação e edição. Sem esse esqueleto, edição bonita vira só um vídeo bonito. Com ele, cada segundo tem função e cada variação de gancho vira um teste que dá para comparar pelo CTR.',
+    cta: 'Pedir orçamento de roteiro e narração',
+    waMessage: 'Olá! Quero orçamento de roteiro e narração profissional para meu vídeo de vendas.',
+    visual: 'roteiro',
+  },
+  {
+    id: 'landing-pages',
+    icon: MonitorSmartphone,
+    title: 'Landing pages e sites profissionais que convertem',
+    receives: ['Hero forte: promessa clara, prova e CTA de WhatsApp visível acima da dobra', 'Estrutura mobile-first: prova, oferta, objeções e fechamento em rolagem curta', 'Velocidade e base de SEO: página leve, títulos corretos e leitura rápida no Google'],
+    audience: 'Para quem anuncia, mas o clique cai numa página confusa, lenta ou sem chamada para ação.',
+    text: 'Criação de sites profissionais e landing page que converte não é página bonita: é página que continua a conversa que o anúncio começou. No celular, o visitante precisa entender em segundos o que você vende, para quem, e o que fazer agora — hero forte, prova visível, oferta objetiva e WhatsApp a um toque. Se a página demora, esconde o preço da conversa ou obriga muita rolagem, o clique se perde antes da venda. Trabalhamos a estrutura para Meta Ads, TikTok e busca no Google: carregamento rápido, títulos claros, prova onde há dúvida e CTA repetido no ritmo certo. O resultado é menos atrito entre o clique e o pedido de orçamento, porque a página responde na ordem da dúvida real do visitante: o que é, para quem é, quanto custa conversar e qual é o próximo passo.',
+    cta: 'Pedir landing page profissional',
+    waMessage: 'Olá! Quero uma landing page profissional que converte para o meu negócio.',
+    visual: 'landing',
+  },
+  {
+    id: 'edicao',
+    icon: Scissors,
+    title: 'Edição de vídeos, Reels, Shorts e TikTok',
+    receives: ['Antes/depois: vídeo cru versus editado com cortes, zoom e ritmo de plataforma', 'Legendas dinâmicas, trilha sonora, capa chamativa e reforço dos 3 primeiros segundos', 'Versão vertical pronta para testar no feed, nos Stories, Reels e Shorts'],
+    audience: 'Para quem grava o material, mas o vídeo perde atenção nos primeiros segundos.',
+    text: 'Edição de vídeos para redes sociais decide se o conteúdo passa ou para. Em Reels, Shorts e TikTok, os primeiros 3 segundos definem permanência: enquadramento limpo, legenda dinâmica legível sem som, corte no ritmo da fala, zoom com intenção e trilha que não briga com a voz. O antes e depois mostra exatamente o que muda — do material cru para um criativo com gancho visual, capa chamativa e fechamento com CTA. Para Meta Ads, essa mesma base vira peça de teste: você compara aberturas, legendas e ritmo pelo CTR, em vez de trocar de vídeo no escuro a cada semana. Editar bem, aqui, é transformar atenção em clique qualificado, com legenda que se lê no celular, corte que mantém a fala inteligível e capa que combina com a promessa anunciada.',
+    cta: 'Pedir orçamento de edição de vídeo',
+    waMessage: 'Olá! Quero orçamento de edição de vídeos/Reels para minhas redes sociais.',
+    visual: 'edicao',
+  },
+  {
+    id: 'design',
+    icon: Palette,
+    title: 'Design e identidade visual para redes sociais',
+    receives: ['Posts, capas de vídeo e criativos estáticos no mesmo padrão de marca', 'Identidade visual para redes sociais: cores, tipografia e hierarquia consistentes', 'Peças para Instagram e TikTok prontas para vender, não só para combinar no feed'],
+    audience: 'Para quem anuncia, mas o perfil passa improviso e enfraquece a confiança da oferta.',
+    text: 'Design para Instagram e TikTok funciona quando o cliente reconhece a marca antes de ler a legenda. Identidade visual para redes sociais não é só paleta bonita: é hierarquia clara em cada post, capa de vídeo que explica a promessa em um segundo e criativo estático que sustenta o mesmo padrão quando o vídeo não entra. Isso importa principalmente para quem vende por anúncio, porque quem clica também olha o perfil — e perfil confuso reduz a confiança justamente no momento do contato. Trabalhamos posts, capas e peças no mesmo sistema visual escuro azul/roxo da sua marca, com texto legível no celular e CTA visível. O feed deixa de parecer improviso e passa a parecer operação pronta para vender.',
+    cta: 'Pedir design para redes sociais',
+    waMessage: 'Olá! Quero design profissional para minhas redes sociais.',
+    visual: 'design',
+  },
+  {
+    id: 'audiovisual',
+    icon: Clapperboard,
+    title: 'Audiovisual sob demanda para empresas',
+    receives: ['Fluxo completo: briefing, captação dirigida e edição com legendas e capa', 'Material novo sem montar equipe própria, para campanha, perfil e apresentação', 'Organização do bruto: seleção dos melhores trechos para Reels, anúncios e YouTube'],
+    audience: 'Para empresas que precisam produzir com constância, mas não têm equipe interna.',
+    text: 'Produção audiovisual para empresas resolve um gargalo comum: a operação precisa de vídeo novo toda semana, mas não tem quem capte, edite e organize o material. O fluxo sob demanda começa no objetivo comercial — vender um produto, explicar um serviço ou abastecer campanhas — e só então define roteiro, plano de captação e edição. O bruto é selecionado com critério: o que entra no anúncio, o que vira Reels, o que sustenta o YouTube e o que fica de backup. Quem recebe, recebe arquivo organizado por uso, com legendas, capa e CTA coerentes com a plataforma. Assim, a empresa mantém presença em vídeo sem contratar estrutura fixa, e cada novo material já nasce sabendo onde vai rodar: anúncio, perfil ou apresentação comercial.',
+    cta: 'Pedir orçamento audiovisual',
+    waMessage: 'Olá! Quero orçamento de produção audiovisual para minha empresa.',
+    visual: 'audiovisual',
+  },
+  {
+    id: 'diagnostico',
+    icon: FileSearch,
+    title: 'Diagnóstico e leitura de performance do criativo',
+    receives: ['Análise do criativo atual: gancho, prova, oferta e CTA trecho a trecho', 'Pontos de perda identificados: onde o dedo escapa e onde o clique não vira contato', 'Leitura ilustrativa de ROAS, CPA e CTR com plano do próximo teste — exemplo, não resultado'],
+    audience: 'Para quem já anuncia e quer saber o que ajustar antes de pedir mais criativos.',
+    text: 'Diagnóstico de criativo é o mapa antes de gastar de novo. Primeiro olhamos o anúncio que já roda: os 3 primeiros segundos prendem? A prova aparece cedo? A oferta e o CTA são compreensíveis sem som? Depois lemos ROAS, CPA e CTR como conjunto — CTR baixo costuma apontar abertura fraca; clique sem compra costuma apontar quebra entre criativo e página; CPA subindo pode ser fadiga de criativo, não só público. Como reduzir o CPA e como aumentar o ROAS, neste relatório, não são promessas: são hipóteses testáveis. Você recebe os pontos de perda e o próximo teste recomendado, em linguagem direta, para decidir com o gestor de tráfego o que vale testar primeiro, sem trocar tudo de uma vez nem atribuir o resultado a um único fator isolado.',
+    cta: 'Pedir diagnóstico grátis',
+    waMessage: 'Olá! Vim pelo site da Alliance e quero o diagnóstico grátis do meu criativo.',
+    visual: 'diagnostico',
+  },
+]
+
+function ServiceVisual({ type }: { type: ServiceDemo['visual'] }) {
+  const frame = 'relative mt-6 h-48 overflow-hidden rounded-2xl border border-white/10 bg-[#002942]'
+  if (type === 'roteiro') {
+    return (
+      <div className={frame} aria-hidden="true">
+        <div className="grid h-full grid-cols-[1fr_auto] items-stretch">
+          <div className="flex flex-col justify-between p-4">
+            <div className="space-y-2">
+              <div className="h-2.5 w-3/4 rounded-full bg-white/70" />
+              <div className="h-2.5 w-1/2 rounded-full bg-white/35" />
+              <div className="h-2.5 w-2/3 rounded-full bg-white/25" />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {['0–3s', 'Dor', 'Prova', 'Oferta', 'CTA'].map((s) => (
+                <span key={s} className="rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-foreground">{s}</span>
+              ))}
+            </div>
+          </div>
+          <div className="flex w-24 items-center justify-center border-l border-white/10 bg-white/[0.04]">
+            <span className="text-center font-display text-lg leading-tight text-white/80">Roteiro<br />por<br />segundos</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  if (type === 'landing') {
+    return (
+      <div className={`${frame} flex items-end justify-center px-4 pb-0`} aria-hidden="true">
+        <div className="flex w-full max-w-[420px] items-end justify-center gap-3">
+          <div className="w-36 rounded-t-[1.1rem] border border-b-0 border-white/20 bg-[#001a2b]/95 p-3">
+            <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-white/30" />
+            <div className="h-2 w-4/5 rounded-full bg-white/70" />
+            <div className="mt-1.5 h-2 w-3/5 rounded-full bg-white/35" />
+            <div className="mt-3 h-5 rounded-full bg-[#25D366]/85" />
+            <div className="mt-2 h-1.5 w-2/3 rounded-full bg-white/25" />
+            <div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/20" />
+          </div>
+          <div className="hidden w-64 rounded-t-xl border border-b-0 border-white/20 bg-[#001a2b]/95 p-3 sm:block">
+            <div className="h-2 w-2/5 rounded-full bg-white/70" />
+            <div className="mt-1.5 h-1.5 w-1/3 rounded-full bg-white/35" />
+            <div className="mt-3 grid grid-cols-3 gap-1.5">
+              <div className="h-8 rounded-md bg-white/10" /><div className="h-8 rounded-md bg-white/15" /><div className="h-8 rounded-md bg-white/10" />
+            </div>
+            <div className="mt-3 h-5 w-1/2 rounded-full bg-white/70" />
+          </div>
+        </div>
+        <span className="absolute right-3 top-3 rounded-full bg-[#002942]/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">Celular + desktop</span>
+      </div>
+    )
+  }
+  if (type === 'edicao') {
+    return (
+      <div className={frame}>
+        <video
+          className="absolute inset-0 h-full w-full object-cover" autoPlay loop muted playsInline preload="metadata"
+          poster="/images/hero-fallback.jpg" src="/videos/hero.mp4"
+          aria-label="Vídeo de demonstração de edição de vídeo para Reels, Shorts e TikTok"
+          tabIndex={-1}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#002942]/70 via-transparent to-[#002942]/40" aria-hidden="true" />
+        <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between gap-3">
+          <span className="rounded-lg bg-[#002942]/90 px-3 py-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-white">Cru<span className="block text-[9px] font-medium normal-case tracking-normal text-white/70">antes</span></span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#002942] shadow-xl" aria-hidden="true"><ArrowRight size={18} /></span>
+          <span className="rounded-lg bg-[#25D366] px-3 py-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-xl">Editado<span className="block text-[9px] font-medium normal-case tracking-normal text-white/85">depois</span></span>
+        </div>
+        <span className="absolute bottom-3 left-3 rounded-lg bg-[#002942]/90 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">Legenda dinâmica • corte • zoom • capa</span>
+      </div>
+    )
+  }
+  if (type === 'design') {
+    return (
+      <div className={`${frame} p-4`} aria-hidden="true">
+        <div className="grid h-full grid-cols-3 gap-2.5">
+          <div className="rounded-xl bg-gradient-to-br from-blue-500/50 to-purple-500/40 p-2.5">
+            <div className="h-1.5 w-2/3 rounded-full bg-white/80" /><div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/50" />
+            <div className="mt-3 font-display text-sm text-white">Post</div>
+          </div>
+          <div className="rounded-xl bg-white/[0.08] p-2.5 ring-1 ring-white/15">
+            <div className="h-1.5 w-3/4 rounded-full bg-white/70" /><div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/40" />
+            <div className="mt-3 font-display text-sm text-white">Capa</div>
+          </div>
+          <div className="rounded-xl bg-gradient-to-br from-[#002942] to-purple-900/60 p-2.5 ring-1 ring-white/15">
+            <div className="h-1.5 w-2/3 rounded-full bg-white/80" /><div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/50" />
+            <div className="mt-3 font-display text-sm text-white">Criativo</div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  if (type === 'audiovisual') {
+    return (
+      <div className={frame}>
+        <img src="/images/bg-pattern.jpg" alt="Bastidor de produção audiovisual para empresas — demonstração de fluxo de captação e edição" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" decoding="async" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#002942] via-[#002942]/40 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-1.5">
+          {['Briefing', 'Captação', 'Edição', 'Legendas', 'Entrega por uso'].map((s) => (
+            <span key={s} className="rounded-full bg-[#002942]/85 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">{s}</span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className={`${frame} p-4`} aria-hidden="true">
+      <div className="flex h-full flex-col justify-between">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Relatório ilustrativo</p>
+            <p className="mt-1 font-display text-xl text-white">ROAS · CPA · CTR</p>
+          </div>
+          <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Exemplo</span>
+        </div>
+        <div className="space-y-2">
+          <div className="h-2 w-11/12 rounded-full bg-white/35" />
+          <div className="h-2 w-4/5 rounded-full bg-white/25" />
+          <div className="h-2 w-3/5 rounded-full bg-white/15" />
+        </div>
+        <p className="text-[11px] font-medium text-muted-foreground">Pontos de perda → próximo teste</p>
+      </div>
+    </div>
+  )
+}
+
+function ServiceDemonstrations() {
+  return (
+    <section id="servicos" className="section-dark scroll-mt-20 px-5 py-24 sm:px-6 md:py-32" aria-labelledby="titulo-servicos">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Demonstração de cada serviço</p>
+          <h2 id="titulo-servicos" className="mt-4 font-display text-4xl font-normal leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+            Serviço por serviço: <em className="text-muted-foreground">o que você recebe, sem letra miúda.</em>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Cada bloco abaixo mostra o formato de entrega do serviço, para quem ele serve e o botão direto do assunto. Tudo marcado como demonstração — você aprova o formato antes de investir.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 space-y-6">
+          {serviceDemos.map((service, i) => (
+            <Reveal key={service.id} stagger={0.04 * (i % 2)}>
+              <article id={service.id} className="liquid-glass scroll-mt-28 rounded-3xl border border-white/12 p-5 transition-colors duration-500 hover:border-white/25 sm:p-8" aria-labelledby={`${service.id}-titulo`}>
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full border border-purple-300/35 bg-purple-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-purple-100">Demonstração</span>
+                      <service.icon size={24} className="text-foreground" aria-hidden="true" />
+                    </div>
+                    <ServiceVisual type={service.visual} />
+                    <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                      <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">O que você recebe</h4>
+                      <ul className="mt-3 space-y-2.5">
+                        {service.receives.map((item) => (
+                          <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                            <Check size={16} className="mt-0.5 shrink-0 text-emerald-300" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col">
+                    <h3 id={`${service.id}-titulo`} className="font-display text-3xl leading-tight text-foreground sm:text-4xl">{service.title}</h3>
+                    <p className="mt-3 text-sm font-medium leading-relaxed text-white/85">{service.audience}</p>
+                    <p className="mt-4 text-base leading-relaxed text-muted-foreground">{service.text}</p>
+                    <a
+                      href={waLink(service.waMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cta={service.id}
+                      aria-label={`${service.cta} — falar no WhatsApp sobre ${service.title}`}
+                      className="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-4 text-center text-base font-bold text-white shadow-xl shadow-[#25D366]/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-[#25D366]/35 sm:w-auto sm:self-start"
+                    >
+                      <MessageCircle size={20} aria-hidden="true" /> {service.cta}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 /* ─── O que você recebe ─── */
 function Deliverables() {
   const items = [
@@ -632,34 +903,41 @@ function WaysToStart() {
 /* ─── Serviços complementares ─── */
 function ComplementaryServices() {
   const services = [
-    { icon: LayoutTemplate, title: 'Landing pages que convertem', desc: 'Página rápida, pensada para o celular, com WhatsApp a um toque para receber o clique do anúncio.' },
-    { icon: Video, title: 'Edição de vídeos', desc: 'Reels e vídeos de serviço com ritmo, legendas e gancho para prender o scroll.' },
-    { icon: FileText, title: 'Projetista e design para redes sociais', desc: 'Arte e identidade visual para Instagram, TikTok e YouTube: posts, capas e peças com cara de marca pronta para vender.' },
-    { icon: Film, title: 'Audiovisual sob demanda', desc: 'Captação e edição quando o negócio precisa de material novo, sem contratar equipe própria.' },
+    { icon: LayoutTemplate, title: 'Landing pages que convertem', desc: 'Página rápida, pensada para o celular, com WhatsApp a um toque para receber o clique do anúncio.', href: '#landing-pages', linkLabel: 'Ver demonstração' },
+    { icon: Video, title: 'Edição de vídeos', desc: 'Reels e vídeos de serviço com ritmo, legendas e gancho para prender o scroll.', href: '#edicao', linkLabel: 'Ver antes e depois' },
+    { icon: FileText, title: 'Projetista e design para redes sociais', desc: 'Arte e identidade visual para Instagram, TikTok e YouTube: posts, capas e peças com cara de marca pronta para vender.', href: '#design', linkLabel: 'Ver formatos de design' },
+    { icon: Film, title: 'Audiovisual sob demanda', desc: 'Captação e edição quando o negócio precisa de material novo, sem contratar equipe própria.', href: '#audiovisual', linkLabel: 'Ver o fluxo' },
   ]
   return (
     <section className="section-dark px-5 py-24 sm:px-6 md:py-32" aria-labelledby="titulo-complementares">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Serviços complementares</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">E, se precisar</p>
           <h2 id="titulo-complementares" className="mt-4 font-display text-4xl font-normal leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
-            E, se precisar, <em className="text-muted-foreground">a gente completa a estrutura.</em>
+            A gente completa a estrutura. <em className="text-muted-foreground">Veja cada serviço antes de pedir.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            O foco desta página é criativo de vídeo para anúncio. Estes serviços entram como apoio quando a página, o perfil ou o material também estão travando a venda.
+            Landing page, edição, design e audiovisual já têm demonstração própria acima — com o que você recebe e botão direto. Clique no serviço que está travando sua venda.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => (
             <Reveal key={service.title} stagger={i * 0.08} className="h-full">
-              <div className="liquid-glass group h-full rounded-3xl border border-white/10 p-7 transition-all duration-500 hover:border-white/25 hover:bg-white/[0.06] hover:-translate-y-1">
+              <a
+                href={service.href}
+                className="liquid-glass group flex h-full flex-col rounded-3xl border border-white/10 p-7 transition-all duration-500 hover:border-white/25 hover:bg-white/[0.06] hover:-translate-y-1"
+                aria-label={`Ver demonstração: ${service.title}`}
+              >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-transform duration-300 group-hover:scale-110">
                   <service.icon size={21} className="text-foreground" aria-hidden="true" />
                 </div>
                 <h3 className="mt-5 font-display text-2xl text-foreground">{service.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.desc}</p>
-              </div>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.desc}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                  {service.linkLabel} <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -667,8 +945,12 @@ function ComplementaryServices() {
         <Reveal className="mx-auto mt-10 max-w-2xl text-center">
           <p className="text-base text-muted-foreground">
             Não sabe se o problema está no criativo, na página ou no perfil?{' '}
+            <a href="#diagnostico" className="font-semibold text-foreground underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+              Comece pela demonstração de diagnóstico
+            </a>{' '}
+            ou{' '}
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
-              Peça o diagnóstico grátis e a gente separa o que ajustar
+              peça o diagnóstico grátis
             </a>.
           </p>
         </Reveal>
@@ -702,6 +984,30 @@ const faqs = [
   {
     question: 'As métricas do portfólio são reais?',
     answer: 'Não. As métricas exibidas nesta página são demonstrações ilustrativas do formato de entrega e de leitura. Elas servem para mostrar como analisamos ROAS, CPA e CTR — não são resultado de cliente.',
+  },
+  {
+    question: 'Quanto custa um criativo para Meta Ads?',
+    answer: 'Depende do escopo: roteiro, produção, variações de gancho e leitura entram na proposta. Não trabalhamos com tabela pública porque cada campanha pede um formato. Peça o diagnóstico grátis e receba a proposta para o seu caso.',
+  },
+  {
+    question: 'Quanto custa uma landing page profissional?',
+    answer: 'O valor depende das seções, integrações e do objetivo da página (captura, venda no WhatsApp ou suporte a anúncio). Enviamos proposta fechada após entender seu produto e sua oferta — sem taxa escondida.',
+  },
+  {
+    question: 'Vocês editam Reels e Shorts?',
+    answer: 'Sim. Edição de Reels e Shorts com cortes, legendas dinâmicas, zoom com intenção, trilha e capa chamativa, em formato vertical pronto para testar.',
+  },
+  {
+    question: 'Fazem design para Instagram?',
+    answer: 'Sim. Design para Instagram e TikTok: posts, capas de vídeo e criativos estáticos em identidade visual consistente, feita para vender — não só para combinar no feed.',
+  },
+  {
+    question: 'Atendem empresas de quais cidades?',
+    answer: 'Atendemos online para todo o Brasil. Captação presencial sob demanda é avaliada conforme o projeto; roteiro, edição, landing pages, design e diagnóstico são 100% remotos.',
+  },
+  {
+    question: 'Vocês ajudam a saber como reduzir o CPA e como aumentar o ROAS?',
+    answer: 'Ajudamos a ler os sinais: gancho fraco derruba CTR, quebra entre criativo e página derruba conversão e criativo repetido eleva o CPA. A partir disso, recomendamos o próximo teste. Resultado continua dependendo de oferta, verba e mercado — por isso não prometemos número.',
   },
 ]
 
@@ -743,6 +1049,79 @@ function Faq() {
   )
 }
 
+/* ─── Blog (artigos internos) ─── */
+const blogPosts = [
+  {
+    id: 'como-reduzir-o-cpa',
+    kicker: 'CPA e criativo',
+    title: 'Como reduzir o CPA dos seus anúncios trocando o criativo',
+    excerpt: 'Quando o CPA sobe, o problema nem sempre é o público. Veja como ler gancho, prova e CTA para encontrar o primeiro ajuste — antes de aumentar a verba.',
+    waMessage: 'Olá! Vim pelo artigo "Como reduzir o CPA dos seus anúncios trocando o criativo" e quero o diagnóstico grátis do meu criativo.',
+  },
+  {
+    id: 'gancho-de-3-segundos',
+    kicker: 'Gancho e CTR',
+    title: 'Gancho de 3 segundos: o que faz o dedo parar no Meta Ads e no TikTok',
+    excerpt: 'Abertura fraca derruba CTR e queima impressão. Entenda a estrutura gancho → dor → prova → oferta → CTA e como variar só os 3 primeiros segundos.',
+    waMessage: 'Olá! Vim pelo artigo "Gancho de 3 segundos" e quero um roteiro com gancho para meu anúncio.',
+  },
+  {
+    id: 'landing-page-que-converte',
+    kicker: 'Página e WhatsApp',
+    title: 'Landing page que converte: o que sua página precisa ter para vender no WhatsApp',
+    excerpt: 'Hero forte, prova onde há dúvida, oferta clara e WhatsApp a um toque. O checklist de página que continua a conversa que o anúncio começou.',
+    waMessage: 'Olá! Vim pelo artigo sobre landing page que converte e quero uma proposta para meu negócio.',
+  },
+]
+
+function Blog() {
+  return (
+    <section id="blog" className="section-darker scroll-mt-20 px-5 py-24 sm:px-6 md:py-32" aria-labelledby="titulo-blog">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Blog da Alliance</p>
+          <h2 id="titulo-blog" className="mt-4 font-display text-4xl font-normal leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+            Leia rápido. <em className="text-muted-foreground">Teste com método.</em>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Três guias curtos para decidir o próximo criativo com mais clareza: reduzir o CPA, parar o dedo em 3 segundos e transformar clique em conversa no WhatsApp.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {blogPosts.map((post, i) => (
+            <Reveal key={post.id} stagger={i * 0.1} className="h-full">
+              <article id={post.id} className="liquid-glass flex h-full scroll-mt-28 flex-col rounded-3xl border border-white/10 p-7 transition-all duration-500 hover:border-white/25 hover:bg-white/[0.06] hover:-translate-y-1" aria-labelledby={`${post.id}-titulo`}>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{post.kicker}</p>
+                <h3 id={`${post.id}-titulo`} className="mt-3 font-display text-2xl leading-snug text-foreground">{post.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                <a
+                  href={waLink(post.waMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta={`blog-${post.id}`}
+                  aria-label={`${post.title} — pedir ajuda pelo WhatsApp`}
+                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#25D366]/20 transition-all duration-300 hover:scale-[1.02]"
+                >
+                  <MessageCircle size={18} aria-hidden="true" /> Quero aplicar isso no meu anúncio
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mx-auto mt-10 max-w-2xl text-center">
+          <p className="text-base text-muted-foreground">
+            Prefere que a gente leia seu caso?{' '}
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+              Peça o diagnóstico grátis — sem compromisso
+            </a>.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
 /* ─── CTA Final ─── */
 function FinalCTA() {
   return (
@@ -807,6 +1186,18 @@ function Footer() {
           </a>
         </nav>
 
+        <nav aria-label="Links para serviços" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <a href="#criativos" className="transition-colors hover:text-foreground">Criativos para anúncios</a>
+          <a href="#roteiro" className="transition-colors hover:text-foreground">Roteiro e narração</a>
+          <a href="#landing-pages" className="transition-colors hover:text-foreground">Landing pages</a>
+          <a href="#edicao" className="transition-colors hover:text-foreground">Edição de vídeos</a>
+          <a href="#design" className="transition-colors hover:text-foreground">Design para redes sociais</a>
+          <a href="#audiovisual" className="transition-colors hover:text-foreground">Audiovisual</a>
+          <a href="#diagnostico" className="transition-colors hover:text-foreground">Diagnóstico de performance</a>
+          <a href="#blog" className="transition-colors hover:text-foreground">Blog</a>
+          <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
+        </nav>
+
         <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Alliance Estúdio Criativo. Todos os direitos reservados.</p>
       </div>
     </footer>
@@ -858,12 +1249,14 @@ export default function App() {
         <Hero />
         <Pain />
         <Demonstration />
+        <ServiceDemonstrations />
         <Deliverables />
         <Audience />
         <Process />
         <WaysToStart />
         <ComplementaryServices />
         <Faq />
+        <Blog />
         <FinalCTA />
       </main>
       <div className="relative z-10">
