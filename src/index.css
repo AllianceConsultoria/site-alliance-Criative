@@ -212,3 +212,26 @@
   background: rgba(0,41,66,0.85);
   backdrop-filter: blur(8px);
 }
+
+/* Acessibilidade: foco visível ao navegar por teclado */
+a:focus-visible,
+summary:focus-visible,
+video:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-fade-up-1, .animate-fade-up-2, .animate-fade-up-3, .animate-fade-up-4,
+  .animate-ambient, .animate-pulse-border, .dot-particle, .data-column, .grid-floor {
+    animation: none !important;
+  }
+  .scroll-hidden, .scroll-hidden-left, .scroll-hidden-right, .scroll-hidden-scale,
+  .scroll-visible, .scroll-visible-left, .scroll-visible-right, .scroll-visible-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
