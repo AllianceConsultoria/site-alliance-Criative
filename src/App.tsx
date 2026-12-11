@@ -28,7 +28,7 @@ function Reveal({ children, className = '', type = 'up', stagger = 0 }: {
 function VideoBackground() {
   return (
     <div className="video-bg">
-      <video autoPlay loop muted playsInline poster="/images/hero-fallback.jpg" src="/videos/hero.mp4" />
+      <video autoPlay loop muted playsInline preload="metadata" poster="/images/hero-fallback.jpg" src="/videos/hero.mp4" aria-label="Vídeo de fundo Alliance Estúdio Criativo — criativos que vendem para Meta Ads, YouTube e TikTok" />
       {/* Grade de dados perspectiva */}
       <div className="absolute inset-0 grid-floor opacity-40" />
       {/* Partículas */}
