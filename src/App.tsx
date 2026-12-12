@@ -404,7 +404,7 @@ type ServiceDemo = {
   text: string
   cta: string
   waMessage: string
-  visual: 'roteiro' | 'landing' | 'edicao' | 'design' | 'audiovisual' | 'diagnostico'
+  visual: 'roteiro' | 'landing' | 'edicao' | 'design' | 'motion' | 'diagnostico'
 }
 
 const serviceDemos: ServiceDemo[] = [
@@ -453,15 +453,15 @@ const serviceDemos: ServiceDemo[] = [
     visual: 'design',
   },
   {
-    id: 'audiovisual',
-    icon: Clapperboard,
-    title: 'Audiovisual sob demanda para empresas',
-    receives: ['Fluxo completo: briefing, captação dirigida e edição com legendas e capa', 'Material novo sem montar equipe própria, para campanha, perfil e apresentação', 'Organização do bruto: seleção dos melhores trechos para Reels, anúncios e YouTube'],
-    audience: 'Para empresas que precisam produzir com constância, mas não têm equipe interna.',
-    text: 'Produção audiovisual para empresas resolve um gargalo comum: a operação precisa de vídeo novo toda semana, mas não tem quem capte, edite e organize o material. O fluxo sob demanda começa no objetivo comercial — vender um produto, explicar um serviço ou abastecer campanhas — e só então define roteiro, plano de captação e edição. O bruto é selecionado com critério: o que entra no anúncio, o que vira Reels, o que sustenta o YouTube e o que fica de backup. Quem recebe, recebe arquivo organizado por uso, com legendas, capa e CTA coerentes com a plataforma. Assim, a empresa mantém presença em vídeo sem contratar estrutura fixa, e cada novo material já nasce sabendo onde vai rodar: anúncio, perfil ou apresentação comercial.',
-    cta: 'Pedir orçamento audiovisual',
-    waMessage: 'Olá! Quero orçamento de produção audiovisual para minha empresa.',
-    visual: 'audiovisual',
+    id: 'motion-produtos',
+    icon: Film,
+    title: 'Motion design e vídeos de propaganda e produtos',
+    receives: ['Vídeo comercial animado com motion design para produto ou serviço', 'Storytelling visual: apresenta o produto, benefícios e chamada para ação', 'Formatos prontos para Meta Ads, TikTok, YouTube e site — vertical, quadrado e horizontal'],
+    audience: 'Para quem vende produto físico ou digital e precisa de vídeo de propaganda que explica e vende sem filmagem.',
+    text: 'Motion design para vídeo de produto resolve um problema real: você tem o produto, mas não tem estúdio, ator nem locação para gravar. O vídeo comercial animado usa motion graphics, tipografia cinética e animação 2D/3D para mostrar o produto em ação, destacar benefícios e conduzir à compra — tudo sem captação. O roteiro segue a mesma estrutura de venda: gancho nos 3 primeiros segundos, dor do cliente, prova visual do produto funcionando, oferta clara e CTA direto para WhatsApp ou site. Entregamos nos formatos verticais para Reels/TikTok/Shorts, quadrados para feed e horizontais para YouTube e site, todos otimizados para anúncio. O cliente aprova o storyboard antes da animação, evitando retrabalho. Ideal para e-commerce, apps, SaaS e produtos físicos que precisam escalar criativos sem depender de produção externa.',
+    cta: 'Pedir orçamento de motion/vídeo de propaganda',
+    waMessage: 'Olá! Quero orçamento de motion/vídeo de propaganda para meu produto.',
+    visual: 'motion',
   },
   {
     id: 'diagnostico',
@@ -502,11 +502,11 @@ function ServiceVisual({ type }: { type: ServiceDemo['visual'] }) {
       alt: 'Demonstração de design para redes sociais: posts, capas e criativos estáticos',
       label: 'Design e identidade visual para redes sociais',
     },
-    audiovisual: {
-      src: '/videos/demo-audiovisual.mp4',
-      poster: '/videos/demo-audiovisual.jpg',
-      alt: 'Demonstração de fluxo audiovisual: briefing, captação, edição e entrega',
-      label: 'Audiovisual sob demanda para empresas',
+    motion: {
+      src: '/videos/demo-motion-video-produto.mp4',
+      poster: '/videos/demo-motion-video-produto.jpg',
+      alt: 'Demonstração de motion design para vídeo de propaganda e produto: animação, benefícios e CTA',
+      label: 'Motion design e vídeos de propaganda e produtos',
     },
     diagnostico: {
       src: '/videos/demo-diagnostico-performance.mp4',
@@ -909,7 +909,7 @@ function ComplementaryServices() {
     { icon: LayoutTemplate, title: 'Landing pages que convertem', desc: 'Página rápida, pensada para o celular, com WhatsApp a um toque para receber o clique do anúncio.', href: '#landing-pages', linkLabel: 'Ver demonstração' },
     { icon: Video, title: 'Edição de vídeos', desc: 'Reels e vídeos de serviço com ritmo, legendas e gancho para prender o scroll.', href: '#edicao', linkLabel: 'Ver antes e depois' },
     { icon: FileText, title: 'Projetista e design para redes sociais', desc: 'Arte e identidade visual para Instagram, TikTok e YouTube: posts, capas e peças com cara de marca pronta para vender.', href: '#design', linkLabel: 'Ver formatos de design' },
-    { icon: Film, title: 'Audiovisual sob demanda', desc: 'Captação e edição quando o negócio precisa de material novo, sem contratar equipe própria.', href: '#audiovisual', linkLabel: 'Ver o fluxo' },
+    { icon: Film, title: 'Motion design e vídeos de propaganda e produtos', desc: 'Vídeo comercial animado com motion graphics para produto/serviço — sem filmagem, pronto para anúncio.', href: '#motion-produtos', linkLabel: 'Ver demonstração' },
   ]
   return (
     <section className="section-dark px-5 py-24 sm:px-6 md:py-32" aria-labelledby="titulo-complementares">
@@ -920,7 +920,7 @@ function ComplementaryServices() {
             A gente completa a estrutura. <em className="text-muted-foreground">Veja cada serviço antes de pedir.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Landing page, edição, design e audiovisual já têm demonstração própria acima — com o que você recebe e botão direto. Clique no serviço que está travando sua venda.
+            Landing page, edição, design e motion/produto já têm demonstração própria acima — com o que você recebe e botão direto. Clique no serviço que está travando sua venda.
           </p>
         </Reveal>
 
@@ -1006,7 +1006,7 @@ const faqs = [
   },
   {
     question: 'Atendem empresas de quais cidades?',
-    answer: 'Atendemos online para todo o Brasil. Captação presencial sob demanda é avaliada conforme o projeto; roteiro, edição, landing pages, design e diagnóstico são 100% remotos.',
+    answer: 'Atendemos online para todo o Brasil. Roteiro, edição, landing pages, design, motion/produto e diagnóstico são 100% remotos.',
   },
   {
     question: 'Vocês ajudam a saber como reduzir o CPA e como aumentar o ROAS?',
@@ -1195,7 +1195,7 @@ function Footer() {
           <a href="#landing-pages" className="transition-colors hover:text-foreground">Landing pages</a>
           <a href="#edicao" className="transition-colors hover:text-foreground">Edição de vídeos</a>
           <a href="#design" className="transition-colors hover:text-foreground">Design para redes sociais</a>
-          <a href="#audiovisual" className="transition-colors hover:text-foreground">Audiovisual</a>
+          <a href="#motion-produtos" className="transition-colors hover:text-foreground">Motion / vídeo de produto</a>
           <a href="#diagnostico" className="transition-colors hover:text-foreground">Diagnóstico de performance</a>
           <a href="#blog" className="transition-colors hover:text-foreground">Blog</a>
           <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
