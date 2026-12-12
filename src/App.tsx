@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react'
+import React, { type ReactNode } from 'react'
 import {
   ArrowRight, Play, Video, LayoutTemplate,
   Compass, FileText, Film, Award, TrendingUp, Eye, Zap,
@@ -477,124 +477,127 @@ const serviceDemos: ServiceDemo[] = [
 ]
 
 function ServiceVisual({ type }: { type: ServiceDemo['visual'] }) {
-  const frame = 'relative mt-6 h-48 overflow-hidden rounded-2xl border border-white/10 bg-[#002942]'
-  if (type === 'roteiro') {
-    return (
-      <div className={frame} aria-hidden="true">
-        <div className="grid h-full grid-cols-[1fr_auto] items-stretch">
-          <div className="flex flex-col justify-between p-4">
-            <div className="space-y-2">
-              <div className="h-2.5 w-3/4 rounded-full bg-white/70" />
-              <div className="h-2.5 w-1/2 rounded-full bg-white/35" />
-              <div className="h-2.5 w-2/3 rounded-full bg-white/25" />
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {['0–3s', 'Dor', 'Prova', 'Oferta', 'CTA'].map((s) => (
-                <span key={s} className="rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-foreground">{s}</span>
-              ))}
-            </div>
-          </div>
-          <div className="flex w-24 items-center justify-center border-l border-white/10 bg-white/[0.04]">
-            <span className="text-center font-display text-lg leading-tight text-white/80">Roteiro<br />por<br />segundos</span>
-          </div>
-        </div>
-      </div>
-    )
+  const videoMap: Record<ServiceDemo['visual'], { src: string; poster: string; alt: string; label: string }> = {
+    roteiro: {
+      src: '/videos/demo-roteiro-narracao.mp4',
+      poster: '/videos/demo-roteiro-narracao.jpg',
+      alt: 'Demonstração de roteiro estruturado por segundos para vídeo de vendas',
+      label: 'Roteiro e narração profissional',
+    },
+    landing: {
+      src: '/videos/demo-landing-page.mp4',
+      poster: '/videos/demo-landing-page.jpg',
+      alt: 'Demonstração de landing page profissional em celular e desktop',
+      label: 'Landing pages e sites profissionais',
+    },
+    edicao: {
+      src: '/videos/demo-edicao-videos.mp4',
+      poster: '/videos/demo-edicao-videos.jpg',
+      alt: 'Demonstração de edição de vídeos: antes cru, depois com legendas dinâmicas, cortes e capa',
+      label: 'Edição de vídeos, Reels e Shorts',
+    },
+    design: {
+      src: '/videos/demo-design-redes-sociais.mp4',
+      poster: '/videos/demo-design-redes-sociais.jpg',
+      alt: 'Demonstração de design para redes sociais: posts, capas e criativos estáticos',
+      label: 'Design e identidade visual para redes sociais',
+    },
+    audiovisual: {
+      src: '/videos/demo-audiovisual.mp4',
+      poster: '/videos/demo-audiovisual.jpg',
+      alt: 'Demonstração de fluxo audiovisual: briefing, captação, edição e entrega',
+      label: 'Audiovisual sob demanda para empresas',
+    },
+    diagnostico: {
+      src: '/videos/demo-diagnostico-performance.mp4',
+      poster: '/videos/demo-diagnostico-performance.jpg',
+      alt: 'Demonstração de relatório de diagnóstico: análise de gancho, prova, CTA e leitura de ROAS, CPA, CTR',
+      label: 'Diagnóstico e leitura de performance',
+    },
   }
-  if (type === 'landing') {
-    return (
-      <div className={`${frame} flex items-end justify-center px-4 pb-0`} aria-hidden="true">
-        <div className="flex w-full max-w-[420px] items-end justify-center gap-3">
-          <div className="w-36 rounded-t-[1.1rem] border border-b-0 border-white/20 bg-[#001a2b]/95 p-3">
-            <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-white/30" />
-            <div className="h-2 w-4/5 rounded-full bg-white/70" />
-            <div className="mt-1.5 h-2 w-3/5 rounded-full bg-white/35" />
-            <div className="mt-3 h-5 rounded-full bg-[#25D366]/85" />
-            <div className="mt-2 h-1.5 w-2/3 rounded-full bg-white/25" />
-            <div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/20" />
-          </div>
-          <div className="hidden w-64 rounded-t-xl border border-b-0 border-white/20 bg-[#001a2b]/95 p-3 sm:block">
-            <div className="h-2 w-2/5 rounded-full bg-white/70" />
-            <div className="mt-1.5 h-1.5 w-1/3 rounded-full bg-white/35" />
-            <div className="mt-3 grid grid-cols-3 gap-1.5">
-              <div className="h-8 rounded-md bg-white/10" /><div className="h-8 rounded-md bg-white/15" /><div className="h-8 rounded-md bg-white/10" />
-            </div>
-            <div className="mt-3 h-5 w-1/2 rounded-full bg-white/70" />
-          </div>
-        </div>
-        <span className="absolute right-3 top-3 rounded-full bg-[#002942]/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">Celular + desktop</span>
-      </div>
-    )
-  }
-  if (type === 'edicao') {
-    return (
-      <div className={frame}>
-        <video
-          className="absolute inset-0 h-full w-full object-cover" autoPlay loop muted playsInline preload="metadata"
-          poster="/images/hero-fallback.jpg" src="/videos/hero.mp4"
-          aria-label="Vídeo de demonstração de edição de vídeo para Reels, Shorts e TikTok"
-          tabIndex={-1}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#002942]/70 via-transparent to-[#002942]/40" aria-hidden="true" />
-        <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between gap-3">
-          <span className="rounded-lg bg-[#002942]/90 px-3 py-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-white">Cru<span className="block text-[9px] font-medium normal-case tracking-normal text-white/70">antes</span></span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#002942] shadow-xl" aria-hidden="true"><ArrowRight size={18} /></span>
-          <span className="rounded-lg bg-[#25D366] px-3 py-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-xl">Editado<span className="block text-[9px] font-medium normal-case tracking-normal text-white/85">depois</span></span>
-        </div>
-        <span className="absolute bottom-3 left-3 rounded-lg bg-[#002942]/90 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">Legenda dinâmica • corte • zoom • capa</span>
-      </div>
-    )
-  }
-  if (type === 'design') {
-    return (
-      <div className={`${frame} p-4`} aria-hidden="true">
-        <div className="grid h-full grid-cols-3 gap-2.5">
-          <div className="rounded-xl bg-gradient-to-br from-blue-500/50 to-purple-500/40 p-2.5">
-            <div className="h-1.5 w-2/3 rounded-full bg-white/80" /><div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/50" />
-            <div className="mt-3 font-display text-sm text-white">Post</div>
-          </div>
-          <div className="rounded-xl bg-white/[0.08] p-2.5 ring-1 ring-white/15">
-            <div className="h-1.5 w-3/4 rounded-full bg-white/70" /><div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/40" />
-            <div className="mt-3 font-display text-sm text-white">Capa</div>
-          </div>
-          <div className="rounded-xl bg-gradient-to-br from-[#002942] to-purple-900/60 p-2.5 ring-1 ring-white/15">
-            <div className="h-1.5 w-2/3 rounded-full bg-white/80" /><div className="mt-1 h-1.5 w-1/2 rounded-full bg-white/50" />
-            <div className="mt-3 font-display text-sm text-white">Criativo</div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-  if (type === 'audiovisual') {
-    return (
-      <div className={frame}>
-        <img src="/images/bg-pattern.jpg" alt="Bastidor de produção audiovisual para empresas — demonstração de fluxo de captação e edição" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" decoding="async" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#002942] via-[#002942]/40 to-transparent" aria-hidden="true" />
-        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-1.5">
-          {['Briefing', 'Captação', 'Edição', 'Legendas', 'Entrega por uso'].map((s) => (
-            <span key={s} className="rounded-full bg-[#002942]/85 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">{s}</span>
-          ))}
-        </div>
-      </div>
-    )
-  }
+
+  const { src, poster, alt, label } = videoMap[type]
+
   return (
-    <div className={`${frame} p-4`} aria-hidden="true">
-      <div className="flex h-full flex-col justify-between">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Relatório ilustrativo</p>
-            <p className="mt-1 font-display text-xl text-white">ROAS · CPA · CTR</p>
-          </div>
-          <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Exemplo</span>
-        </div>
-        <div className="space-y-2">
-          <div className="h-2 w-11/12 rounded-full bg-white/35" />
-          <div className="h-2 w-4/5 rounded-full bg-white/25" />
-          <div className="h-2 w-3/5 rounded-full bg-white/15" />
-        </div>
-        <p className="text-[11px] font-medium text-muted-foreground">Pontos de perda → próximo teste</p>
+    <DemoVideo
+      src={src}
+      poster={poster}
+      alt={alt}
+      label={label}
+    />
+  )
+}
+
+/* ─── Componente de vídeo com IntersectionObserver e prefers-reduced-motion ─── */
+function DemoVideo({ src, poster, alt, label }: { src: string; poster: string; alt: string; label: string }) {
+  const videoRef = React.useRef<HTMLVideoElement>(null)
+  const [isVisible, setIsVisible] = React.useState(false)
+  const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false)
+  const [hasError, setHasError] = React.useState(false)
+
+  React.useEffect(() => {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPrefersReducedMotion(mql.matches)
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
+    mql.addEventListener?.('change', handler)
+    return () => mql.removeEventListener?.('change', handler)
+  }, [])
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsVisible(entry.isIntersecting)
+        })
+      },
+      { rootMargin: '100px', threshold: 0.25 }
+    )
+    const el = videoRef.current
+    if (el) observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const shouldPlay = isVisible && !prefersReducedMotion && !hasError
+
+  React.useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    if (shouldPlay) {
+      video.play().catch(() => { /* autoplay blocked, user will see poster */ })
+    } else {
+      video.pause()
+      video.currentTime = 0
+    }
+  }, [shouldPlay])
+
+  if (hasError) {
+    return (
+      <div className="relative mt-6 h-48 overflow-hidden rounded-2xl border border-white/10 bg-[#002942]" aria-hidden="true">
+        <img src={poster} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#002942] via-[#002942]/40 to-transparent" />
+        <span className="absolute bottom-3 left-3 rounded-full bg-[#002942]/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">{label}</span>
       </div>
+    )
+  }
+
+  return (
+    <div className="relative mt-6 h-48 overflow-hidden rounded-2xl border border-white/10 bg-[#002942]" aria-label={label}>
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay={false}
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster={poster}
+        src={src}
+        aria-label={alt}
+        tabIndex={-1}
+        onError={() => setHasError(true)}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#002942]/60 via-transparent to-transparent" aria-hidden="true" />
+      <span className="absolute bottom-3 left-3 rounded-full bg-[#002942]/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">{label}</span>
     </div>
   )
 }
