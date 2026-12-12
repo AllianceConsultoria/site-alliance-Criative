@@ -503,8 +503,8 @@ function ServiceVisual({ type }: { type: ServiceDemo['visual'] }) {
       label: 'Design e identidade visual para redes sociais',
     },
     motion: {
-      src: '/videos/demo-motion-video-produto.mp4',
-      poster: '/videos/demo-motion-video-produto.jpg',
+      src: '/videos/motion-propaganda-alliance.mp4',
+      poster: '/videos/motion-propaganda-alliance.jpg',
       alt: 'Demonstração de motion design para vídeo de propaganda e produto: animação, benefícios e CTA',
       label: 'Motion design e vídeos de propaganda e produtos',
     },
